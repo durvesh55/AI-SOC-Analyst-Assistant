@@ -70,7 +70,7 @@ flowchart TB
 
 | Layer | Technology |
 |---|---|
-| Backend | Python 3.13, FastAPI, REST, JWT auth, RBAC |
+| Backend | Python 3.11+, FastAPI, REST, JWT auth, RBAC |
 | Frontend | React 18 (JavaScript), HTML, CSS (Vite dev server) |
 | Database | MongoDB (via `pymongo`) |
 | Other | Git, ReportLab (PDF), FastAPI Swagger/OpenAPI |
