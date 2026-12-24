@@ -45,7 +45,39 @@ Analysts triage simulated alerts, open investigation cases, write notes and find
 | 📜 **Tamper-resistant audit log** | Append-only, no API can edit it |
 | 📄 **One-click PDF reports** | Alert data, notes, MITRE mapping, timeline, conclusion |
 | 🔐 **RBAC + JWT** | Admin / Analyst roles enforced on the backend |
-| 🎨 **Animated landing page** | Live alert feed, interactive eye-in-shield logo, working ATT&CK demo |
+| 🎨 **Landing page** | Live alert feed, bento product overview, interactive ATT&CK coverage, working ATT&CK demo |
+
+## 📸 Screenshots
+
+<img src="docs/screenshots/landing-hero.png" alt="Landing page hero with the simulated live alert queue" width="100%"/>
+
+<details open>
+<summary><b>Landing page: bento overview and live ATT&amp;CK demo</b></summary>
+<br/>
+
+<img src="docs/screenshots/landing-bento.png" alt="Bento grid showing triage queue, ATT&CK coverage, audit log, PDF report, case timeline, case summary and roles" width="100%"/>
+
+<img src="docs/screenshots/attack-demo.png" alt="ATT&CK suggester returning explainable technique suggestions for a phishing alert" width="100%"/>
+
+</details>
+
+<details open>
+<summary><b>The app: dashboard, alert queue and case investigation</b></summary>
+<br/>
+
+| Dashboard | Alerts |
+|---|---|
+| <img src="docs/screenshots/dashboard.png" alt="Dashboard with alert totals, severity and status breakdowns, workload and activity"/> | <img src="docs/screenshots/alerts.png" alt="Alert queue with search, filters, severity and status badges"/> |
+
+<img src="docs/screenshots/case-detail.png" alt="Case detail with summary, linked alerts, MITRE ATT&CK suggestion, findings and notes" width="100%"/>
+
+</details>
+
+<details>
+<summary><b>Mobile</b></summary>
+<br/>
+<p align="center"><img src="docs/screenshots/mobile.png" alt="Landing page at phone width" width="300"/></p>
+</details>
 
 ## 🔄 How it works
 

@@ -78,18 +78,6 @@ export default function Dashboard() {
         </Card>
         <Card className="b-sev" title="Alerts by severity"><Bars data={data.alerts_by_severity} kind="sev" /></Card>
         <Card className="b-status" title="Alerts by status"><Bars data={data.alerts_by_status} kind="status" /></Card>
-        <Card className="b-work" title="Analyst workload">
-          <div className="table-wrap">
-            <table>
-              <thead><tr><th>Analyst</th><th>Open alerts</th><th>Open cases</th></tr></thead>
-              <tbody>
-                {data.analyst_workload.map((w) => (
-                  <tr key={w.user_id}><td>{w.full_name || w.username} <small>({w.username})</small></td><td>{w.open_alerts}</td><td>{w.open_cases}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Card>
         <Card className="b-act" title="Recent activity" actions={<Link to="/audit">View all</Link>}>
           {data.recent_activities.length === 0 ? <Empty>No activity yet.</Empty> : (
             <ul className="activity">
@@ -102,6 +90,18 @@ export default function Dashboard() {
               ))}
             </ul>
           )}
+        </Card>
+        <Card className="b-work" title="Analyst workload">
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Analyst</th><th>Open alerts</th><th>Open cases</th></tr></thead>
+              <tbody>
+                {data.analyst_workload.map((w) => (
+                  <tr key={w.user_id}><td>{w.full_name || w.username} <small>({w.username})</small></td><td>{w.open_alerts}</td><td>{w.open_cases}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </Card>
       </div>
     </div>
