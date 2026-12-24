@@ -243,3 +243,31 @@ table.clickable tbody tr:hover { background: var(--raised); }
 .pw-eye:hover { background: var(--raised-2); color: var(--t-s); }
 .auth-card { background: rgba(17, 26, 44, .94); color: var(--text); backdrop-filter: blur(10px); box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(var(--t-p-rgb), .3); }
 .auth-card a { color: var(--t-s); }
+
+/* ======================= v3: Plex type, glass top bar, bento dashboard ======================= */
+body { font-family: "IBM Plex Sans", system-ui, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+code, .mitre-id { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; }
+h2 { letter-spacing: -.02em; font-weight: 600; }
+:root { --radius: 14px; }
+.topbar { background: rgba(var(--t-bg-rgb), .62); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); }
+.modal-backdrop { background: rgba(5, 10, 20, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.card { box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset; }
+.card-head h3 { font-weight: 600; }
+.stat { border-left: 1px solid var(--border); position: relative; overflow: hidden; box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset; }
+.stat::before { content: ""; position: absolute; left: 16px; top: 16px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.stat-warn::before { background: var(--high); } .stat-ok::before { background: var(--low); } .stat-muted::before { background: #94a3b8; }
+.stat-value { padding-top: 14px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stat-link:hover .stat { border-color: rgba(var(--t-p-rgb), .6); }
+.dash-bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.dash-bento > .card { margin: 0; }
+.b-trend, .b-sev, .b-status, .b-work { grid-column: span 2; }
+.b-act { grid-column: span 2; grid-row: span 2; }
+@media (max-width: 900px) {
+  .dash-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .b-act { grid-row: auto; }
+}
+@media (max-width: 560px) {
+  .dash-bento { grid-template-columns: 1fr; }
+  .b-trend, .b-sev, .b-status, .b-work, .b-act { grid-column: auto; }
+}
+.landing :focus-visible, .btn:focus-visible, .nav-link:focus-visible { outline: 2px solid var(--t-s); outline-offset: 2px; }

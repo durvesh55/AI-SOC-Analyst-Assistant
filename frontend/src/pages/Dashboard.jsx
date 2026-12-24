@@ -67,24 +67,18 @@ export default function Dashboard() {
         <button className="btn" onClick={load}>Refresh</button>
       </div>
 
-      <div className="stats">
+      <div className="dash-bento">
         <Stat label="Total alerts" value={data.total_alerts} to="/alerts" />
         <Stat label="Open cases" value={data.open_cases} tone="warn" to="/cases?status=Open" />
         <Stat label="Resolved cases" value={data.resolved_cases} tone="ok" to="/cases?status=Closed" />
         <Stat label="False positives" value={data.false_positives} tone="muted" to="/alerts?status=False Positive" />
-      </div>
 
-      <div className="grid-2">
-        <Card title="Alerts by severity"><Bars data={data.alerts_by_severity} kind="sev" /></Card>
-        <Card title="Alerts by status"><Bars data={data.alerts_by_status} kind="status" /></Card>
-      </div>
-
-      <Card title={`Alert trend (last ${data.alert_trend.length} days)`}>
-        <Trend points={data.alert_trend} />
-      </Card>
-
-      <div className="grid-2">
-        <Card title="Analyst workload">
+        <Card className="b-trend" title={`Alert trend (last ${data.alert_trend.length} days)`}>
+          <Trend points={data.alert_trend} />
+        </Card>
+        <Card className="b-sev" title="Alerts by severity"><Bars data={data.alerts_by_severity} kind="sev" /></Card>
+        <Card className="b-status" title="Alerts by status"><Bars data={data.alerts_by_status} kind="status" /></Card>
+        <Card className="b-work" title="Analyst workload">
           <div className="table-wrap">
             <table>
               <thead><tr><th>Analyst</th><th>Open alerts</th><th>Open cases</th></tr></thead>
@@ -96,7 +90,7 @@ export default function Dashboard() {
             </table>
           </div>
         </Card>
-        <Card title="Recent activity" actions={<Link to="/audit">View all</Link>}>
+        <Card className="b-act" title="Recent activity" actions={<Link to="/audit">View all</Link>}>
           {data.recent_activities.length === 0 ? <Empty>No activity yet.</Empty> : (
             <ul className="activity">
               {data.recent_activities.map((a) => (
