@@ -237,9 +237,8 @@ await session("landing", async (page) => {
   await new Promise((r) => setTimeout(r, 3200));
   ok("landing: live feed updates on its own", (await feedTop()) !== first && (await page.$$(".l-feed .l-alert")).length >= 4);
   await page.evaluate(() => document.querySelector(".l-stats").scrollIntoView());
-  await new Promise((r) => setTimeout(r, 2200));
   const stats = await page.$$eval(".l-stats b", (b) => b.map((x) => x.innerText));
-  ok("landing: counters animate to real values", stats[0] === "21" && stats[1] === "86+" && stats[2] === "10", stats.join(","));
+  ok("landing: stats show real values", stats.join(",") === "21,86,4,100%", stats.join(","));
   await page.evaluate(() => document.querySelector("#try").scrollIntoView());
   await page.waitForSelector(".l-tech", { timeout: 8000 });
   ok("landing: live ATT&CK suggester calls the API (T1110)", (await text(page)).includes("T1110"));
